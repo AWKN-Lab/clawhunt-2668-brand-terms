@@ -30,6 +30,7 @@
 - 变异自证：`MUTATION CHECK: PASS`（见 `evidence/mutation-20261127.log`）——A 相原仓 25 passed；B 相清空 1 条术语释义后 `test_ac1_glossary_each_row_complete` 变红（1 failed, 4 passed）；C 相原仓再跑 25 passed，`data/glossary.csv` SHA256 未变。
 - Word 版：`docs/wording-guide.docx` 由 `scripts/build_docx.py` 生成，含术语表 43 行（表头 + 42 条）与禁用词表 33 行（表头 + 32 个词），见 `tests/test_docx.py` 3 项。
 - 一键复跑：`bash setup.sh` → `SELFTEST: PASS`（见 `evidence/selftest-setup-sh-20261127.log`）。
+- 全新克隆重跑：`git clone https://github.com/AWKN-Lab/clawhunt-2668-brand-terms.git` 后 `bash setup.sh` → `SELFTEST: PASS`（HEAD 77dc0916f3d6b2cf6c47ad31504486776c1b0e07，克隆验证日志见回执目录 `2668-clone-verify-20261127.log`）。
 - MANIFEST：除自身与自测输出日志外全部文件 SHA256 清单，`sha256sum -c MANIFEST` 全 OK。
 
 ## 未执行（诚实记录）
