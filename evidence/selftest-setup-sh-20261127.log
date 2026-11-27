@@ -1,0 +1,52 @@
+PY=.venv/bin/python (Python 3.12.3)
+TEST_PY=.venv/bin/python (pytest 9.2.0)
+=== 1/4 校验器：术语表 + 禁用词表 + 指南正文 ===
+术语表：42 条，覆盖 8 类
+禁用词表：32 个词，覆盖 5 类风险
+VALIDATOR: PASS
+=== 2/4 自测 pytest ===
+.........................                                                [100%]
+25 passed in 0.21s
+=== 3/4 变异自证 ===
+=== A 相：原仓 pytest ===
+25 passed in 0.22s
+=== B 相：清空 1 条术语释义，AC1 测试必须变红 ===
+
+tests/test_ac1_glossary.py:18: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_ac1_glossary.py::test_ac1_glossary_each_row_complete - Asse...
+1 failed, 4 passed in 0.08s
+B 相变红的正是目标断言 test_ac1_glossary_each_row_complete
+=== C 相：原仓 pytest 再跑 + 数据文件未被改动 ===
+25 passed in 0.29s
+MUTATION CHECK: PASS
+=== 4/4 MANIFEST 核验 ===
+./.github/workflows/ci.yml: OK
+./.gitignore: OK
+./ACCEPTANCE-EVIDENCE.md: OK
+./README.md: OK
+./data/banned_words.csv: OK
+./data/glossary.csv: OK
+./docs/format-cheatsheet.md: OK
+./docs/wording-guide.docx: OK
+./docs/wording-guide.md: OK
+./docs/wording-guide.template.md: OK
+./evidence/mutation-20261127.log: OK
+./evidence/pytest-20261127.log: OK
+./evidence/validator-20261127.log: OK
+./requirements.txt: OK
+./scripts/build_docx.py: OK
+./scripts/build_guide.py: OK
+./scripts/mutation_check.py: OK
+./setup.sh: OK
+./src/brand_terms/__init__.py: OK
+./src/brand_terms/__main__.py: OK
+./src/brand_terms/validator.py: OK
+./tests/conftest.py: OK
+./tests/test_ac1_glossary.py: OK
+./tests/test_ac2_banned.py: OK
+./tests/test_ac3_format_examples.py: OK
+./tests/test_ac4_length_limits.py: OK
+./tests/test_docx.py: OK
+./tests/test_format_checker.py: OK
+SELFTEST: PASS
